@@ -1,1 +1,5 @@
-<header class="header"></header>
+<header class="header">
+  @if (panier(); as p) {
+    <app-panier [panier]="p" (panierChange)="panier.set($event)"></app-panier>
+  }
+</header>

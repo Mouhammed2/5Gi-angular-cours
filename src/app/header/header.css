@@ -1,5 +1,10 @@
 .header {
-  min-height: 56px;
   background: #fff;
   border-bottom: 1px solid #e5e7eb;
+  padding: 0 1rem 1rem;
+}
+
+.header:empty {
+  min-height: 56px;
+  padding: 0;
 }
