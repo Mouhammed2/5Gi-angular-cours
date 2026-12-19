@@ -19,7 +19,6 @@ describe('Panier', () => {
   });
 
   it('total() should return the sum of price × quantity', () => {
-    // 50×2 + 20×3 + 200×1 = 360
     expect(panier.total()).toBe(360);
   });
 
@@ -30,7 +29,7 @@ describe('Panier', () => {
   });
 
   it('nombreArticles() should return the sum of quantities', () => {
-    expect(panier.nombreArticles()).toBe(6); // 2 + 3 + 1
+    expect(panier.nombreArticles()).toBe(6);
   });
 
   it('nombreProduits() should return the number of distinct products', () => {
@@ -66,7 +65,8 @@ describe('Panier', () => {
     expect(panier.quantiteDe(3)).toBe(0);
   });
 
-  it('supprimer() should remove a product by id', () => {    panier.supprimer(2);
+  it('supprimer() should remove a product by id', () => {
+    panier.supprimer(2);
 
     expect(panier.nombreProduits()).toBe(2);
     expect(panier.quantiteDe(2)).toBe(0);
@@ -82,7 +82,7 @@ describe('Panier', () => {
   });
 
   it('prixMoyen() should return total / number of articles', () => {
-    expect(panier.prixMoyen()).toBe(60); // 360 / 6
+    expect(panier.prixMoyen()).toBe(60);
   });
 
   it('prixMoyen() should return 0 when the cart is empty', () => {

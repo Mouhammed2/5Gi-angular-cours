@@ -1,27 +1,29 @@
-<div class="actions">
-  <input
-    #taskName
-    type="text"
-    placeholder="Nom de la tâche"
-    [value]="newTaskTitle()"
-    (input)="newTaskTitle.set(taskName.value)"
-    (keyup.enter)="addTask()"
-  />
-  <button (click)="addTask()" [disabled]="!newTaskTitle().trim()">Ajouter (update)</button>
-  <button (click)="resetTasks()">Réinitialiser (set)</button>
-  <button (click)="clearTasks()">Vider (set)</button>
-</div>
+<div class="tasks">
+  <div class="actions">
+    <input
+      #taskName
+      type="text"
+      placeholder="Nom de la tâche"
+      [value]="newTaskTitle()"
+      (input)="newTaskTitle.set(taskName.value)"
+      (keyup.enter)="addTask()"
+    />
+    <button type="button" (click)="addTask()" [disabled]="!newTaskTitle().trim()">Ajouter</button>
+    <button type="button" (click)="resetTasks()">Réinitialiser</button>
+    <button type="button" (click)="clearTasks()">Vider</button>
+  </div>
 
-@if (tasks().length === 0) {
-  <p class="empty">Aucune tâche à afficher.</p>
-} @else {
-  <ul>
-    @for (task of tasks(); track task.id) {
-      <li>
-        {{ task.title }}
-        <button (click)="renameTask(task.id, 'Tâche renommée')">Renommer (update)</button>
-        <button (click)="deleteTask(task.id)">Supprimer (update)</button>
-      </li>
-    }
-  </ul>
-}
+  @if (tasks().length === 0) {
+    <p class="empty">Aucune tâche à afficher.</p>
+  } @else {
+    <ul>
+      @for (task of tasks(); track task.id) {
+        <li>
+          <span>{{ task.title }}</span>
+          <button type="button" (click)="renameTask(task.id, 'Tâche renommée')">Renommer</button>
+          <button type="button" (click)="deleteTask(task.id)">Supprimer</button>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,10 +1,5 @@
-:host {
-  display: block;
-}
-
 .aside {
-  min-height: 260px;
-  border: 1px dashed #d0d5dd;
-  border-radius: 12px;
-  background: #fafbfc;
+  min-height: 240px;
+  border: 1px solid #dcdcdc;
+  background: #fafafa;
 }

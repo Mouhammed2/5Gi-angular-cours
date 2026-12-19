@@ -8,16 +8,12 @@ import { Panier, Produit } from '../models/panier';
   styleUrl: './panier.css',
 })
 export class PanierComponent {
-  // Le panier vient du parent (Store) via une liaison deux sens :
-  // <app-panier [(panier)]="panier" />
   panier = model.required<Panier>();
 
-  // Champs du formulaire d'ajout (signaux liés aux inputs).
   nouveauNom = signal('');
   nouveauPrix = signal('');
   nouvelleQuantite = signal('1');
 
-  // Le bouton "Ajouter" n'est actif que si le nom et le prix sont valides.
   peutAjouter = computed(
     () => this.nouveauNom().trim() !== '' && Number(this.nouveauPrix()) > 0,
   );
@@ -66,12 +62,10 @@ export class PanierComponent {
     return valeur.toFixed(2) + ' €';
   }
 
-  /** Id libre pour un produit saisi à la main (évite les collisions avec le catalogue). */
   private prochainId(): number {
     return Math.max(0, ...this.panier().produits.map((p) => p.id)) + 1;
   }
 
-  /** Applique une action sur une copie du panier puis met à jour le signal. */
   private modifier(action: (panier: Panier) => void) {
     const copie = new Panier(this.panier().produits);
     action(copie);

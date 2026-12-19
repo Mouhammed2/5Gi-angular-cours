@@ -9,6 +9,5 @@ import { Panier } from '../models/panier';
   styleUrl: './header.css',
 })
 export class Header {
-  // Optionnel : quand fourni (page /store), le panier s'affiche dans le header.
   panier = model<Panier | undefined>(undefined);
 }

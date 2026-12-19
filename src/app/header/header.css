@@ -1,10 +1,14 @@
 .header {
   background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 0 1rem 1rem;
+  border-bottom: 1px solid #dcdcdc;
+  padding: 16px;
 }
 
 .header:empty {
   min-height: 56px;
   padding: 0;
+}
+
+.header .panier {
+  margin-top: 0;
 }

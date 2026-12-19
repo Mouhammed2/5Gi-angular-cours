@@ -4,12 +4,6 @@ import { StoreBody } from '../store-body/store-body';
 import { Footer } from '../footer/footer';
 import { Panier, Produit } from '../models/panier';
 
-/**
- * Page /store découpée en 3 composants :
- * - header (contient le panier)
- * - body   (aside vide à gauche, catalogue à droite)
- * - footer
- */
 @Component({
   selector: 'app-store',
   imports: [StoreHeader, StoreBody, Footer],
@@ -17,7 +11,6 @@ import { Panier, Produit } from '../models/panier';
   styleUrl: './store.css',
 })
 export class Store {
-  // Le Store est la source de vérité : il possède le panier.
   panier = signal(
     new Panier([
       { id: 1, nom: 'Clavier', prix: 50, quantite: 2 },
@@ -26,7 +19,6 @@ export class Store {
     ]),
   );
 
-  /** Appelé par le catalogue quand on clique sur "Ajouter au panier". */
   ajouterProduit(produit: Produit) {
     const copie = new Panier(this.panier().produits);
     copie.ajouter({ ...produit, quantite: 1 });

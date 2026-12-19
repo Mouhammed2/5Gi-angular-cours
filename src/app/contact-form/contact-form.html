@@ -1,0 +1,27 @@
+<main class="form-page">
+  <form class="contact-form" (submit)="$event.preventDefault()">
+    <h1>Créer un profil</h1>
+
+    <label for="email">Email</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      placeholder="exemple@email.com"
+      autocomplete="email"
+      [value]="email()"
+      (input)="email.set($any($event.target).value)"
+    />
+
+    <label for="nom">Nom</label>
+    <input
+      id="nom"
+      name="nom"
+      type="text"
+      placeholder="Votre nom"
+      autocomplete="name"
+      [value]="nom()"
+      (input)="nom.set($any($event.target).value)"
+    />
+  </form>
+</main>

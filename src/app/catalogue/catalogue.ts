@@ -12,7 +12,6 @@ export interface ArticleCatalogue extends Omit<Produit, 'quantite'> {
   styleUrl: './catalogue.css',
 })
 export class Catalogue {
-  // Liste des produits disponibles à l'achat.
   articles = signal<ArticleCatalogue[]>([
     { id: 1, nom: 'Clavier', prix: 50, emoji: '⌨️' },
     { id: 2, nom: 'Souris', prix: 20, emoji: '🖱️' },
@@ -22,7 +21,6 @@ export class Catalogue {
     { id: 6, nom: 'Clé USB', prix: 15, emoji: '💾' },
   ]);
 
-  // Événement envoyé au parent (le panier) quand on clique sur "Ajouter".
   ajouterAuPanier = output<Produit>();
 
   ajouter(article: ArticleCatalogue) {
